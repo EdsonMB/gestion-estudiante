@@ -4,20 +4,19 @@ using GestionEstudiante.util;
 using GestionEstudiante.model;
 namespace GestionEstudiante.service;
 
-public record FiltroReporte(int Anio, int AulaId, DateTime Desde, DateTime Hasta);
-public record ResultadoReporte(string Titulo, string[] Columnas, List<string[]> Filas);
-
-// Abstracción y polimorfismo: el formulario usa Reporte sin conocer cómo calcula cada variante.
 public abstract class Reporte
 {
-    public abstract ResultadoReporte Generar(FiltroReporte filtro);
+    public abstract string[] ObtenerColumnas();
+    public abstract List<string[]> Generar(int anio, int aulaId, DateTime fechaDesde, DateTime fechaHasta);
 
-    public void Exportar(string ruta, ResultadoReporte resultado)
+    public void Exportar(string ruta, List<string[]> filas)
     {
         if (!Path.GetExtension(ruta).Equals(".txt", StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("El reporte debe guardarse en un archivo .txt.");
-        StringBuilder texto = new StringBuilder(FormatoTxt.CrearFila(resultado.Columnas));
-        foreach (string[] fila in resultado.Filas)
+
+        string[] columnas = ObtenerColumnas();
+        StringBuilder texto = new StringBuilder(FormatoTxt.CrearFila(columnas));
+        foreach (string[] fila in filas)
         {
             texto.AppendLine();
             texto.Append(FormatoTxt.CrearFila(fila));
@@ -42,18 +41,23 @@ public class ReporteOcupacion : Reporte
         this.aulas = aulas;
     }
 
-    public override ResultadoReporte Generar(FiltroReporte filtro)
+    public override string[] ObtenerColumnas()
+    {
+        return new[] { "Aula", "Capacidad", "Matriculados", "Cupos disponibles", "Estado" };
+    }
+
+    public override List<string[]> Generar(int anio, int aulaId, DateTime fechaDesde, DateTime fechaHasta)
     {
         List<string[]> filas = new();
         foreach (Aula aula in aulas.Listar())
         {
-            if (aula.anio != filtro.Anio || (filtro.AulaId != 0 && aula.id != filtro.AulaId))
+            if (aula.anio != anio || (aulaId != 0 && aula.id != aulaId))
                 continue;
             int ocupados = aulas.Ocupados(aula.id);
             filas.Add(new[] { aula.Descripcion, aula.capacidad.ToString(), ocupados.ToString(),
                 (aula.activo ? aula.capacidad - ocupados : 0).ToString(), aula.activo ? "Activa" : "Inactiva" });
         }
-        return new ResultadoReporte(Constantes.ReporteOcupacion, new[] { "Aula", "Capacidad", "Matriculados", "Cupos disponibles", "Estado" }, filas);
+        return filas;
     }
 }
 
@@ -70,21 +74,26 @@ public class ReporteAsistencia : Reporte
         this.asistencias = asistencias;
     }
 
-    public override ResultadoReporte Generar(FiltroReporte filtro)
+    public override string[] ObtenerColumnas()
     {
-        if (filtro.Desde.Date > filtro.Hasta.Date) throw new ArgumentException("La fecha inicial no puede ser posterior a la final.");
-        DateTime inicioAnio = new DateTime(filtro.Anio, 1, 1);
-        DateTime finAnio = new DateTime(filtro.Anio, 12, 31);
-        DateTime desde = filtro.Desde.Date < inicioAnio ? inicioAnio : filtro.Desde.Date;
-        DateTime hasta = filtro.Hasta.Date > finAnio ? finAnio : filtro.Hasta.Date;
-        string[] columnas = { "Código", "Estudiante", "Presentes", "Faltas", "Tardanzas", "Registros", "% asistencia" };
-        if (desde > hasta) return new ResultadoReporte(Constantes.ReporteAsistencia, columnas, new());
+        return new[] { "Código", "Estudiante", "Presentes", "Faltas", "Tardanzas", "Registros", "% asistencia" };
+    }
+
+    public override List<string[]> Generar(int anio, int aulaId, DateTime fechaDesde, DateTime fechaHasta)
+    {
+        if (fechaDesde.Date > fechaHasta.Date) throw new ArgumentException("La fecha inicial no puede ser posterior a la final.");
+        DateTime inicioAnio = new DateTime(anio, 1, 1);
+        DateTime finAnio = new DateTime(anio, 12, 31);
+        DateTime desde = fechaDesde.Date < inicioAnio ? inicioAnio : fechaDesde.Date;
+        DateTime hasta = fechaHasta.Date > finAnio ? finAnio : fechaHasta.Date;
+        List<string[]> filas = new List<string[]>();
+        if (desde > hasta) return filas;
         Dictionary<int, int> estudiantePorMatricula = new Dictionary<int, int>();
         Dictionary<int, int[]> conteos = new Dictionary<int, int[]>();
         List<int> ordenEstudiantes = new List<int>();
         foreach (Matricula matricula in matriculas.Listar())
         {
-            if (matricula.fecha.Year != filtro.Anio || (filtro.AulaId != 0 && matricula.aulaId != filtro.AulaId) ||
+            if (matricula.fecha.Year != anio || (aulaId != 0 && matricula.aulaId != aulaId) ||
                 matricula.fecha.Date > hasta || matricula.fechaCancelacion?.Date < desde)
                 continue;
 
@@ -111,7 +120,6 @@ public class ReporteAsistencia : Reporte
             }
         }
 
-        List<string[]> filas = new List<string[]>();
         Dictionary<int, Estudiante> estudiantesPorId = new Dictionary<int, Estudiante>();
         foreach (Estudiante estudiante in estudiantes.Listar())
         {
@@ -130,6 +138,6 @@ public class ReporteAsistencia : Reporte
             filas.Add(new[] { estudiante.codigo, estudiante.nombre + " " + estudiante.apellidos,
                 presentes.ToString(), faltas.ToString(), tardanzas.ToString(), total.ToString(), porcentaje });
         }
-        return new ResultadoReporte(Constantes.ReporteAsistencia, columnas, filas);
+        return filas;
     }
 }
