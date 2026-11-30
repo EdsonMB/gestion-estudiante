@@ -24,17 +24,17 @@ partial class FrmInicio
     private Label lblDescripcion = null!;
     private Button btnNuevaMatricula = null!;
     private GroupBox grupoIndicador0 = null!;
-    private Label lblValor0 = null!;
-    private Label lblDetalle0 = null!;
+    private Label lblEstudiantesActivos = null!;
+    private Label lblDetalleEstudiantes = null!;
     private GroupBox grupoIndicador1 = null!;
-    private Label lblValor1 = null!;
-    private Label lblDetalle1 = null!;
+    private Label lblMatriculasActivas = null!;
+    private Label lblAnioMatriculas = null!;
     private GroupBox grupoIndicador2 = null!;
-    private Label lblValor2 = null!;
-    private Label lblDetalle2 = null!;
+    private Label lblCuposDisponibles = null!;
+    private Label lblDetalleCupos = null!;
     private GroupBox grupoIndicador3 = null!;
-    private Label lblValor3 = null!;
-    private Label lblDetalle3 = null!;
+    private Label lblAsistenciasRegistradas = null!;
+    private Label lblEstadosAsistencia = null!;
     private GroupBox grupoOcupacion = null!;
     private Label lblAula0 = null!;
     private ProgressBar barraAula0 = null!;
@@ -51,7 +51,7 @@ partial class FrmInicio
     private Button btnTomarAsistencia = null!;
     private Button btnConsultarReportes = null!;
     private GroupBox grupoArchivo = null!;
-    private Label lblArchivo = null!;
+    private Label lblCarpetaDatos = null!;
     private Label lblPie = null!;
     protected override void Dispose(bool disposing)
     {
@@ -86,17 +86,17 @@ partial class FrmInicio
         lblDescripcion = new Label();
         btnNuevaMatricula = new Button();
         grupoIndicador0 = new GroupBox();
-        lblValor0 = new Label();
-        lblDetalle0 = new Label();
+        lblEstudiantesActivos = new Label();
+        lblDetalleEstudiantes = new Label();
         grupoIndicador1 = new GroupBox();
-        lblValor1 = new Label();
-        lblDetalle1 = new Label();
+        lblMatriculasActivas = new Label();
+        lblAnioMatriculas = new Label();
         grupoIndicador2 = new GroupBox();
-        lblValor2 = new Label();
-        lblDetalle2 = new Label();
+        lblCuposDisponibles = new Label();
+        lblDetalleCupos = new Label();
         grupoIndicador3 = new GroupBox();
-        lblValor3 = new Label();
-        lblDetalle3 = new Label();
+        lblAsistenciasRegistradas = new Label();
+        lblEstadosAsistencia = new Label();
         grupoOcupacion = new GroupBox();
         lblAula0 = new Label();
         barraAula0 = new ProgressBar();
@@ -113,7 +113,7 @@ partial class FrmInicio
         btnTomarAsistencia = new Button();
         btnConsultarReportes = new Button();
         grupoArchivo = new GroupBox();
-        lblArchivo = new Label();
+        lblCarpetaDatos = new Label();
         lblPie = new Label();
         SuspendLayout();
         // panelMenu
@@ -264,20 +264,20 @@ partial class FrmInicio
         grupoIndicador0.Text = "Estudiantes activos";
         grupoIndicador0.BackColor = Color.White;
         panelInicio.Controls.Add(grupoIndicador0);
-        // lblValor0
-        lblValor0.Name = "lblValor0";
-        lblValor0.Location = new Point(16, 32);
-        lblValor0.Size = new Size(215, 38);
-        lblValor0.Text = "—";
-        lblValor0.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-        grupoIndicador0.Controls.Add(lblValor0);
-        // lblDetalle0
-        lblDetalle0.Name = "lblDetalle0";
-        lblDetalle0.Location = new Point(16, 83);
-        lblDetalle0.Size = new Size(215, 25);
-        lblDetalle0.Text = "Registro de estudiantes";
-        lblDetalle0.ForeColor = Color.DimGray;
-        grupoIndicador0.Controls.Add(lblDetalle0);
+        // lblEstudiantesActivos
+        lblEstudiantesActivos.Name = "lblEstudiantesActivos";
+        lblEstudiantesActivos.Location = new Point(16, 32);
+        lblEstudiantesActivos.Size = new Size(215, 38);
+        lblEstudiantesActivos.Text = "—";
+        lblEstudiantesActivos.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+        grupoIndicador0.Controls.Add(lblEstudiantesActivos);
+        // lblDetalleEstudiantes
+        lblDetalleEstudiantes.Name = "lblDetalleEstudiantes";
+        lblDetalleEstudiantes.Location = new Point(16, 83);
+        lblDetalleEstudiantes.Size = new Size(215, 25);
+        lblDetalleEstudiantes.Text = "Registro de estudiantes";
+        lblDetalleEstudiantes.ForeColor = Color.DimGray;
+        grupoIndicador0.Controls.Add(lblDetalleEstudiantes);
         // grupoIndicador1
         grupoIndicador1.Name = "grupoIndicador1";
         grupoIndicador1.Location = new Point(291, 111);
@@ -285,20 +285,20 @@ partial class FrmInicio
         grupoIndicador1.Text = "Matrículas activas";
         grupoIndicador1.BackColor = Color.White;
         panelInicio.Controls.Add(grupoIndicador1);
-        // lblValor1
-        lblValor1.Name = "lblValor1";
-        lblValor1.Location = new Point(16, 32);
-        lblValor1.Size = new Size(215, 38);
-        lblValor1.Text = "—";
-        lblValor1.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-        grupoIndicador1.Controls.Add(lblValor1);
-        // lblDetalle1
-        lblDetalle1.Name = "lblDetalle1";
-        lblDetalle1.Location = new Point(16, 83);
-        lblDetalle1.Size = new Size(215, 25);
-        lblDetalle1.Text = "Año escolar";
-        lblDetalle1.ForeColor = Color.DimGray;
-        grupoIndicador1.Controls.Add(lblDetalle1);
+        // lblMatriculasActivas
+        lblMatriculasActivas.Name = "lblMatriculasActivas";
+        lblMatriculasActivas.Location = new Point(16, 32);
+        lblMatriculasActivas.Size = new Size(215, 38);
+        lblMatriculasActivas.Text = "—";
+        lblMatriculasActivas.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+        grupoIndicador1.Controls.Add(lblMatriculasActivas);
+        // lblAnioMatriculas
+        lblAnioMatriculas.Name = "lblAnioMatriculas";
+        lblAnioMatriculas.Location = new Point(16, 83);
+        lblAnioMatriculas.Size = new Size(215, 25);
+        lblAnioMatriculas.Text = "Año escolar";
+        lblAnioMatriculas.ForeColor = Color.DimGray;
+        grupoIndicador1.Controls.Add(lblAnioMatriculas);
         // grupoIndicador2
         grupoIndicador2.Name = "grupoIndicador2";
         grupoIndicador2.Location = new Point(558, 111);
@@ -306,20 +306,20 @@ partial class FrmInicio
         grupoIndicador2.Text = "Cupos disponibles";
         grupoIndicador2.BackColor = Color.White;
         panelInicio.Controls.Add(grupoIndicador2);
-        // lblValor2
-        lblValor2.Name = "lblValor2";
-        lblValor2.Location = new Point(16, 32);
-        lblValor2.Size = new Size(215, 38);
-        lblValor2.Text = "—";
-        lblValor2.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-        grupoIndicador2.Controls.Add(lblValor2);
-        // lblDetalle2
-        lblDetalle2.Name = "lblDetalle2";
-        lblDetalle2.Location = new Point(16, 83);
-        lblDetalle2.Size = new Size(215, 25);
-        lblDetalle2.Text = "Distribución por aulas";
-        lblDetalle2.ForeColor = Color.DimGray;
-        grupoIndicador2.Controls.Add(lblDetalle2);
+        // lblCuposDisponibles
+        lblCuposDisponibles.Name = "lblCuposDisponibles";
+        lblCuposDisponibles.Location = new Point(16, 32);
+        lblCuposDisponibles.Size = new Size(215, 38);
+        lblCuposDisponibles.Text = "—";
+        lblCuposDisponibles.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+        grupoIndicador2.Controls.Add(lblCuposDisponibles);
+        // lblDetalleCupos
+        lblDetalleCupos.Name = "lblDetalleCupos";
+        lblDetalleCupos.Location = new Point(16, 83);
+        lblDetalleCupos.Size = new Size(215, 25);
+        lblDetalleCupos.Text = "Distribución por aulas";
+        lblDetalleCupos.ForeColor = Color.DimGray;
+        grupoIndicador2.Controls.Add(lblDetalleCupos);
         // grupoIndicador3
         grupoIndicador3.Name = "grupoIndicador3";
         grupoIndicador3.Location = new Point(825, 111);
@@ -327,20 +327,20 @@ partial class FrmInicio
         grupoIndicador3.Text = "Registros de asistencia";
         grupoIndicador3.BackColor = Color.White;
         panelInicio.Controls.Add(grupoIndicador3);
-        // lblValor3
-        lblValor3.Name = "lblValor3";
-        lblValor3.Location = new Point(16, 32);
-        lblValor3.Size = new Size(215, 38);
-        lblValor3.Text = "—";
-        lblValor3.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-        grupoIndicador3.Controls.Add(lblValor3);
-        // lblDetalle3
-        lblDetalle3.Name = "lblDetalle3";
-        lblDetalle3.Location = new Point(16, 83);
-        lblDetalle3.Size = new Size(215, 25);
-        lblDetalle3.Text = "Presente, tardanza o falta";
-        lblDetalle3.ForeColor = Color.DimGray;
-        grupoIndicador3.Controls.Add(lblDetalle3);
+        // lblAsistenciasRegistradas
+        lblAsistenciasRegistradas.Name = "lblAsistenciasRegistradas";
+        lblAsistenciasRegistradas.Location = new Point(16, 32);
+        lblAsistenciasRegistradas.Size = new Size(215, 38);
+        lblAsistenciasRegistradas.Text = "—";
+        lblAsistenciasRegistradas.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+        grupoIndicador3.Controls.Add(lblAsistenciasRegistradas);
+        // lblEstadosAsistencia
+        lblEstadosAsistencia.Name = "lblEstadosAsistencia";
+        lblEstadosAsistencia.Location = new Point(16, 83);
+        lblEstadosAsistencia.Size = new Size(215, 25);
+        lblEstadosAsistencia.Text = "Presente, tardanza o falta";
+        lblEstadosAsistencia.ForeColor = Color.DimGray;
+        grupoIndicador3.Controls.Add(lblEstadosAsistencia);
         // grupoOcupacion
         grupoOcupacion.Name = "grupoOcupacion";
         grupoOcupacion.Location = new Point(24, 260);
@@ -440,12 +440,12 @@ partial class FrmInicio
         grupoArchivo.Text = "Información del archivo";
         grupoArchivo.BackColor = Color.White;
         panelInicio.Controls.Add(grupoArchivo);
-        // lblArchivo
-        lblArchivo.Name = "lblArchivo";
-        lblArchivo.Location = new Point(18, 30);
-        lblArchivo.Size = new Size(1010, 50);
-        lblArchivo.Text = "Los cambios se guardan automáticamente en archivos TXT.";
-        grupoArchivo.Controls.Add(lblArchivo);
+        // lblCarpetaDatos
+        lblCarpetaDatos.Name = "lblCarpetaDatos";
+        lblCarpetaDatos.Location = new Point(18, 30);
+        lblCarpetaDatos.Size = new Size(1010, 50);
+        lblCarpetaDatos.Text = "Los cambios se guardan automáticamente en archivos TXT.";
+        grupoArchivo.Controls.Add(lblCarpetaDatos);
         // lblPie
         lblPie.Name = "lblPie";
         lblPie.Location = new Point(24, 660);

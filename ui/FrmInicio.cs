@@ -22,7 +22,7 @@ public partial class FrmInicio : Form
         lblCentro.Text = Constantes.NombreCentroEducativo;
         lblAnio.Text = "AÑO ESCOLAR " + Constantes.AnioEscolar;
         lblOperador.Text = Constantes.AnioEscolar + " · Operador local";
-        lblDetalle1.Text = "Año escolar " + Constantes.AnioEscolar;
+        lblAnioMatriculas.Text = "Año escolar " + Constantes.AnioEscolar;
     }
 
     public FrmInicio(EstudianteService servicio, ArchivoService servicioArchivos, AulaService servicioAulas,
@@ -89,11 +89,11 @@ public partial class FrmInicio : Form
             }
         }
 
-        lblValor0.Text = activos.ToString();
-        lblValor1.Text = matriculados.ToString();
-        lblValor2.Text = cuposDisponibles.ToString();
-        lblValor3.Text = totalAsistencias.ToString();
-        lblArchivo.Text = "Guardado automático en archivos TXT.\n" + servicioArchivos.Ruta;
+        lblEstudiantesActivos.Text = activos.ToString();
+        lblMatriculasActivas.Text = matriculados.ToString();
+        lblCuposDisponibles.Text = cuposDisponibles.ToString();
+        lblAsistenciasRegistradas.Text = totalAsistencias.ToString();
+        lblCarpetaDatos.Text = "Guardado automático en archivos TXT.\n" + servicioArchivos.Ruta;
     }
 
     private void InicioCerrando(object? sender, FormClosingEventArgs e)
