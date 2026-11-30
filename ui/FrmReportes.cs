@@ -8,8 +8,6 @@ public partial class FrmReportes : Form
     private readonly AulaService servicioAulas = null!;
     private readonly ReporteOcupacion reporteOcupacion = null!;
     private readonly ReporteAsistencia reporteAsistencia = null!;
-    private Reporte reporte = null!;
-    private ResultadoReporte? resultado;
     private bool cargando;
     public FrmReportes()
     {
@@ -81,22 +79,21 @@ public partial class FrmReportes : Form
         if (cargando) return;
         bool asistencia = cboTipo.SelectedIndex == 1;
         dtpDesde.Enabled = dtpHasta.Enabled = asistencia;
-        reporte = asistencia ? reporteAsistencia : reporteOcupacion;
+        Reporte reporte = asistencia ? reporteAsistencia : reporteOcupacion;
         dgvReporte.Columns.Clear();
-        resultado = null;
         btnExportar.Enabled = false;
         try
         {
-            resultado = reporte.Generar(new FiltroReporte((int)numAnio.Value,
-                (cboAula.SelectedItem as Opcion)?.Id ?? 0, dtpDesde.Value, dtpHasta.Value));
-            foreach (string columna in resultado.Columnas)
+            List<string[]> filas = GenerarFilas(reporte);
+            string[] columnas = reporte.ObtenerColumnas();
+            foreach (string columna in columnas)
             {
                 dgvReporte.Columns.Add(columna, columna);
             }
 
             int matriculados = 0;
             int cuposDisponibles = 0;
-            foreach (string[] fila in resultado.Filas)
+            foreach (string[] fila in filas)
             {
                 dgvReporte.Rows.Add(fila);
                 if (!asistencia)
@@ -106,7 +103,7 @@ public partial class FrmReportes : Form
                 }
             }
 
-            if (resultado.Filas.Count == 0)
+            if (filas.Count == 0)
             {
                 lblResumen.Text = "No hay datos para los filtros seleccionados.";
             }
@@ -116,20 +113,32 @@ public partial class FrmReportes : Form
             }
             else
             {
-                lblResumen.Text = $"{resultado.Filas.Count} aulas · {matriculados} matrículas activas · {cuposDisponibles} cupos disponibles.";
+                lblResumen.Text = $"{filas.Count} aulas · {matriculados} matrículas activas · {cuposDisponibles} cupos disponibles.";
             }
-            btnExportar.Enabled = resultado.Filas.Count > 0;
+            btnExportar.Enabled = filas.Count > 0;
         }
         catch (ArgumentException error) { lblResumen.Text = error.Message; }
     }
+
+    private List<string[]> GenerarFilas(Reporte reporte)
+    {
+        int anio = (int)numAnio.Value;
+        int aulaId = (cboAula.SelectedItem as Opcion)?.Id ?? 0;
+        DateTime fechaDesde = dtpDesde.Value;
+        DateTime fechaHasta = dtpHasta.Value;
+        return reporte.Generar(anio, aulaId, fechaDesde, fechaHasta);
+    }
+
     private void btnExportar_Click(object? sender, EventArgs e)
     {
-        if (resultado == null) return;
+        if (!btnExportar.Enabled) return;
         using SaveFileDialog dialogo = new SaveFileDialog { Filter = "Archivo TXT (*.txt)|*.txt", DefaultExt = "txt", FileName = "reporte.txt", AddExtension = true };
         if (dialogo.ShowDialog(this) != DialogResult.OK) return;
         try
         {
-            reporte.Exportar(dialogo.FileName, resultado);
+            Reporte reporte = cboTipo.SelectedIndex == 1 ? reporteAsistencia : reporteOcupacion;
+            List<string[]> filas = GenerarFilas(reporte);
+            reporte.Exportar(dialogo.FileName, filas);
             MessageBox.Show(this, "Reporte TXT exportado con campos separados por |.", "Reportes");
         }
         catch (Exception error) { MessageBox.Show(this, error.Message, "No se pudo exportar", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
